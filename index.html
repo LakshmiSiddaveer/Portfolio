@@ -938,6 +938,72 @@
           transition: none !important;
         }
       }
+            /* ---------- Things I have given birth to (horizontal scroll) ---------- */
+      .birth-scroll {
+        display: flex;
+        gap: 28px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 8px 4px 24px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .birth-scroll > .card-scene {
+        flex: 0 0 300px;
+        height: 300px;
+        scroll-snap-align: start;
+      }
+      @media (max-width: 600px) {
+        .birth-scroll > .card-scene {
+          flex-basis: 80vw;
+        }
+      }
+      .birth-back {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        height: 100%;
+        overflow-y: auto;
+        scrollbar-width: thin;
+      }
+      .birth-link {
+        align-self: flex-start;
+        display: inline-flex;
+        padding: 6px 12px;
+        border: 1px solid var(--card-back-ink);
+        border-radius: 20px;
+        color: var(--card-back-ink);
+        font-size: 12px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+      .birth-link:hover {
+        background: var(--card-back-ink);
+        color: var(--card-back);
+      }
+      .birth-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: color-mix(in srgb, var(--card-back-ink) 55%, transparent);
+        margin-bottom: 2px;
+      }
+      .birth-text {
+        font-size: 13px;
+        line-height: 1.5;
+        color: color-mix(in srgb, var(--card-back-ink) 85%, transparent);
+        margin: 0;
+      }
+      .birth-back ul {
+        padding-left: 18px;
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.5;
+        color: color-mix(in srgb, var(--card-back-ink) 85%, transparent);
+      }
+      .birth-back li {
+        margin-bottom: 4px;
+      }
     </style>
   </head>
   <body>
@@ -1007,7 +1073,12 @@
           <div class="hero-roles" id="heroRoles"></div>
         </div>
       </section>
-
+      <section id="births">
+        <div class="section-head">
+          <h2>Things I have given birth to</h2>
+        </div>
+        <div class="birth-scroll" id="birthScroll"></div>
+      </section>
       <!-- Selected Work Section -->
       <section id="work">
         <div class="section-head">
@@ -1370,6 +1441,7 @@
       //     soundBar.classList.remove("is-active");
       //   });
 
+      
       /* ---------------- Selected Work ---------------- */
       const projects = [
         {
@@ -1847,6 +1919,68 @@
           }, 1600);
         });
       });
+            /* ---------------- Things I have given birth to ---------------- */
+      const births = [
+        {
+          name:"The Product Dissect",
+          url:"https://theproductdissect.com/",
+          why:"It started off as a substack newsletter to share my learnings and insights on product design and product management. The more I dove deep into the world of product I realised there is a need for a research lab, So I made this lab where I discuss ways for product teams to get chosen by users and research ways to make them stay and even pay for the product.",
+          can:["This lab is a living breathing organism of sorts, It is going to pivot according to the needs of the world. right now we are focusing on risk takers who have a product idea and want to validate it before they build it. We are also focusing on product teams who have a product and want to make it better and more profitable."],
+          cannot:["Will not take any and every case study to work with, we will be selective and only work with those who are willing to take risks and try new things."],
+        },
+        {
+          name: "Load Balancer",
+          url: "https://load-balancer.github.io/Home/",
+          why: "Polymaths suffer from organizing fatigue. Load Balancer is a personal productivity tool that helps polymaths avoid this fatigue and actually get their tasks done without procrastination.",
+          can: ["Let's users organise their tasks only into 3 categories: task/course/idea", "Sounds at completion and deletion", "Forces you to focus on one goal at a time"],
+          cannot: ["You cannot create multiple projects", "Any new project idea you get should remain as an idea until you are done with this project"],
+        },
+        // Copy an object above for each project
+        {
+          name: "What to Pack",
+          url: "https://whattopack.github.io/outfit-planner/",
+          why: "Some flights allow only 7kg of luggage. I was in a hurry to not overpack and wanted a way to visualise what items I could mix and match to create outfits. So I built this tool to help me do that. All was built in 1 prompt",
+          can: ["Lets users snap pics of all their clothes and categorise them into tops, bottoms, full sets", "Then allows them to use the Siddaveer Scroll to match a top with a bottom by scrolling the bottoms and creating pairs and similarly you can scroll tops to match to a bottom and create pairs", "All new pairs created live under the full tab"],
+          cannot: ["The background removal feature was deprioritised, coz I didn't have time to debug it", "It's pretty limited to only tops and bottoms, it's currently ignoring other accessories like hats, shoes, jewellery etc"],
+        },
+        {
+          name:"Dash Resume",
+          url:"https://dashresume.github.io/web/#/menu",
+          why:"I believe in this era of technological advancements us humans are multi-skilled and would like to try out different careers and not stick to just one narrow career. But the job hiring process is still very narrow minded so they expect the resume to only talk about that role. So I needed a way to have all my experiences typed out and ready in a database and according to the job I am applying pull in only the respective blocks and create resume quickly. It needed to be fast and easy to use. So I built this tool to help me do that.",
+          can:["All your data will stored in your browser","You can use the export import feature to take your data with you","Easy to copy data with the quick copy buttons","Go to Ready Resumes and click + symbol. There just select the blocks you want to include in your resume and click on the green tick to save the resume.","Then you can download the resume as PDF/Word format.","If you store it in some online folder to share with people you can come paste that link here for easy access in future"],
+          cannot:["It has no generative features, you only need to supply all your experiences and formatted text"],
+        },
+      ];
+
+      const birthScroll = document.getElementById("birthScroll");
+      if (birthScroll) {
+        birthScroll.innerHTML = births
+          .map(
+            (b, index) => `
+              <div class="card-scene">
+                <div class="card" tabindex="0" role="button" aria-label="${b.name}">
+                  <div class="card-face card-front">
+                    <div class="kicker">0${index + 1}</div>
+                    <div class="name">${b.name}</div>
+                    <div class="hint">Hover to preview &rarr;</div>
+                  </div>
+                  <div class="card-face card-back">
+                    <div class="birth-back">
+                      <a class="birth-link" href="${b.url}" target="_blank" rel="noopener noreferrer">View live site &rarr;</a>
+                      <div class="birth-label">Why I gave birth to this</div>
+                      <p class="birth-text">${b.why}</p>
+                      <div class="birth-label">What it can do</div>
+                      <ul>${b.can.map((x) => `<li>${x}</li>`).join("")}</ul>
+                      <div class="birth-label">What it cannot do</div>
+                      <ul>${b.cannot.map((x) => `<li>${x}</li>`).join("")}</ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `,
+          )
+          .join("");
+      }
     </script>
   </body>
 </html>
